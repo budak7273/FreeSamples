@@ -1,6 +1,8 @@
 #include "FreeSamplesBPLib.h"
 
 #include "FreeSamples.h"
+#include "Engine/Engine.h"
+#include "Engine/GameInstance.h"
 #include "Reflection/ReflectionHelper.h"
 
 void UFreeSamplesBPLib::ReflectionTesting(TSubclassOf<UObject> clazz) {
@@ -156,3 +158,11 @@ bool UFreeSamplesBPLib::HasProperty(FName propertyName, UObject* onObject) {
 	}
 	return onObject->GetClass()->FindPropertyByName(propertyName)->IsValidLowLevel();
 }
+
+APlayerController* UFreeSamplesBPLib::GetLocalPlayer(UObject* worldContext)
+{
+	UWorld* world = GEngine->GetWorldFromContextObject(worldContext, EGetWorldErrorMode::Assert);
+	return world->GetGameInstance()->GetFirstLocalPlayerController();
+}
+
+

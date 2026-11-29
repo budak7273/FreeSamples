@@ -35,4 +35,8 @@ public:
 	// Returns true if the object has a property of the given name of any type
 	UFUNCTION(BlueprintCallable, Category = "Reflection|FreeSamples")
 		static bool HasProperty(FName propertyName, UObject* onObject);
+
+	UFUNCTION(BlueprintCallable, Category = "Utilities|FreeSamples", Meta = (DefaultToSelf = "worldContext"))
+		static APlayerController* GetLocalPlayer(UObject* worldContext);
+
 };

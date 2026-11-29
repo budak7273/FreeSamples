@@ -1,8 +1,8 @@
 {
 	"FileVersion": 3,
 	"Version": 2,
-	"VersionName": "2.1.0",
-	"SemVersion": "2.1.0",
+	"VersionName": "2.2.0",
+	"SemVersion": "2.2.0",
 	"FriendlyName": "FreeSamples",
 	"Description": "Receive some free sample items when you unlock new technologies",
 	"Category": "Modding",
@@ -25,9 +25,15 @@
 	"Plugins": [
 		{
 			"Name": "SML",
-			"SemVersion": "^3.12.0",
+			"SemVersion": "^3.12.1",
 			"Enabled": true
-		}
+		},
+		{
+			"Name": "AdditionalDepots",
+			"Enabled": true,
+			"SemVersion": "^1.1.5",
+			"optional": true
+		},
 	],
-	"GameVersion": ">=491125"
+	"GameVersion": ">=520140"
 }
